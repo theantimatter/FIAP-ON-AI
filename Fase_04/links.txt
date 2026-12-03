@@ -19,7 +19,7 @@ Notebook no Google Colab:
 https://colab.research.google.com/github/theantimatter/FIAP-ON-AI/blob/main/Fase_04/parte1_preprocessamento/parte1_preprocessamento.ipynb
 
 Relatório (etapas e justificativas):
-https://github.com/theantimatter/FIAP-ON-AI/blob/main/Fase_04/parte1_preprocessamento/RELATORIO.md
+https://github.com/theantimatter/FIAP-ON-AI/blob/main/Fase_04/parte1_preprocessamento/RELATORIO.pdf
 
 === Parte 2 — Classificação com CNN ===
 

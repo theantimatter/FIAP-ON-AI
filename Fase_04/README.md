@@ -34,7 +34,7 @@ Fase_04/
 ├── links.txt                              links de entrega
 ├── parte1_preprocessamento/
 │   ├── parte1_preprocessamento.ipynb      download, deduplicação, pipeline e divisão
-│   ├── RELATORIO.md                       relatório curto com etapas e justificativas
+│   ├── RELATORIO.pdf                      relatório curto com etapas e justificativas
 │   └── figuras/                           imagens usadas no relatório
 ├── parte2_cnn/
 │   ├── parte2_cnn.ipynb                   CNN do zero, VGG16, avaliação e laudo simulado
@@ -67,7 +67,7 @@ cd ../prototipo && python app.py          # http://localhost:5050
 
 ## Parte 1 — Pré-processamento
 
-Relatório completo: [`parte1_preprocessamento/RELATORIO.md`](parte1_preprocessamento/RELATORIO.md)
+Relatório completo: [`parte1_preprocessamento/RELATORIO.pdf`](parte1_preprocessamento/RELATORIO.pdf)
 
 O achado mais importante veio antes de qualquer tratamento de imagem. Comparando os arquivos pelo hash SHA-256, **dos 928 arquivos só 491 são imagens diferentes**. A classe de infarto agudo tem apenas **30 exames**, cada um repetido 8 vezes. Dividir treino e teste sem deduplicar colocaria cópias da mesma imagem nos dois lados, e a acurácia não mediria nada.
 
