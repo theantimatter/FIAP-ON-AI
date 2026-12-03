@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CardioIA — Triagem de ECG</title>
+  <style>
+    body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: #f4f6f8; color: #1d2733; margin: 0; }
+    header { background: #b71c1c; color: #fff; padding: 16px 32px; }
+    header h1 { margin: 0; font-size: 22px; }
+    header p { margin: 4px 0 0; opacity: .85; font-size: 14px; }
+    main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+    .card { background: #fff; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    form { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    button { background: #b71c1c; color: #fff; border: 0; border-radius: 6px; padding: 10px 20px; font-size: 15px; cursor: pointer; }
+    .resultado { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .classe { font-size: 28px; font-weight: 700; margin: 4px 0; }
+    .alta { border-left: 6px solid #c62828; }
+    .media { border-left: 6px solid #f9a825; }
+    .baixa { border-left: 6px solid #2e7d32; }
+    .inconclusivo { border-left: 6px solid #607d8b; }
+    .barra { display: grid; grid-template-columns: 170px 1fr 52px; align-items: center; gap: 8px; margin: 8px 0; font-size: 14px; }
+    .trilho { background: #e8ecef; border-radius: 4px; height: 16px; }
+    .preenchido { background: #b71c1c; height: 16px; border-radius: 4px; }
+    img { width: 100%; border: 1px solid #dde3e8; border-radius: 4px; }
+    .legenda { font-size: 13px; color: #5b6773; margin: 6px 0 14px; }
+    .aviso { font-size: 13px; color: #5b6773; }
+    @media (max-width: 800px) { .resultado { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>CardioIA — Assistente de triagem de ECG</h1>
+  <p>Fase 4 · classificação de eletrocardiogramas com CNN</p>
+</header>
+<main>
+  <div class="card">
+    <form method="post" enctype="multipart/form-data">
+      <input type="file" name="exame" accept="image/*" required>
+      <button type="submit">Analisar ECG</button>
+    </form>
+  </div>
+
+  {% if erro %}
+  <div class="card inconclusivo">{{ erro }}</div>
+  {% endif %}
+
+  {% if r %}
+  <div class="resultado">
+    <div>
+      <div class="card {{ 'inconclusivo' if r.inconclusivo else r.prioridade }}">
+        <div class="aviso">{{ r.arquivo }}</div>
+        {% if r.inconclusivo %}
+          <div class="classe">Inconclusivo</div>
+          <p>Nenhuma classe passou de 60% de confiança. Encaminhar para leitura do cardiologista.</p>
+        {% else %}
+          <div class="classe">{{ r.classe }}</div>
+          <p>Confiança: <strong>{{ "%.0f"|format(r.confianca * 100) }}%</strong></p>
+          <p>{{ r.recomendacao }}</p>
+        {% endif %}
+      </div>
+      <div class="card">
+        <strong>Probabilidade por classe</strong>
+        {% for nome, p in r.barras %}
+        <div class="barra">
+          <span>{{ nome }}</span>
+          <div class="trilho"><div class="preenchido" style="width: {{ '%.1f'|format(p * 100) }}%"></div></div>
+          <span>{{ "%.1f"|format(p * 100) }}%</span>
+        </div>
+        {% endfor %}
+      </div>
+      <p class="aviso">Ferramenta de apoio à triagem em ambiente acadêmico. Não substitui o laudo médico.</p>
+    </div>
+    <div class="card">
+      <strong>Exame enviado</strong>
+      <img src="data:image/png;base64,{{ r.original }}" alt="ECG enviado">
+      <p class="legenda">Imagem original, sem cabeçalho e rodapé (dados do paciente e do aparelho)</p>
+      <img src="data:image/png;base64,{{ r.processada }}" alt="ECG pré-processado">
+      <p class="legenda">O que a rede vê: sem cabeçalho e rodapé, sem grade, 384 × 224</p>
+    </div>
+  </div>
+  {% endif %}
+</main>
+</body>
+</html>

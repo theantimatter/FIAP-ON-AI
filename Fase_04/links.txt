@@ -1,0 +1,49 @@
+CardioIA — Fase 4: Visão Computacional no ECG
+Diego Filipe Pereira de Araujo — RM567064
+Links de entrega
+
+=== GitHub ===
+
+Repositório (raiz):
+https://github.com/theantimatter/FIAP-ON-AI
+
+Pasta desta fase:
+https://github.com/theantimatter/FIAP-ON-AI/tree/main/Fase_04
+
+README da entrega (documento resumo):
+https://github.com/theantimatter/FIAP-ON-AI/blob/main/Fase_04/README.md
+
+=== Parte 1 — Pré-processamento ===
+
+Notebook no Google Colab:
+https://colab.research.google.com/github/theantimatter/FIAP-ON-AI/blob/main/Fase_04/parte1_preprocessamento/parte1_preprocessamento.ipynb
+
+Relatório (etapas e justificativas):
+https://github.com/theantimatter/FIAP-ON-AI/blob/main/Fase_04/parte1_preprocessamento/RELATORIO.md
+
+=== Parte 2 — Classificação com CNN ===
+
+Notebook no Google Colab:
+https://colab.research.google.com/github/theantimatter/FIAP-ON-AI/blob/main/Fase_04/parte2_cnn/parte2_cnn.ipynb
+
+Prints das métricas de avaliação:
+https://github.com/theantimatter/FIAP-ON-AI/tree/main/Fase_04/parte2_cnn/prints
+
+Protótipo (aplicação Flask):
+https://github.com/theantimatter/FIAP-ON-AI/tree/main/Fase_04/prototipo
+
+=== Fonte dos dados ===
+
+ECG Images dataset of Cardiac Patients, Mendeley Data, CC BY 4.0:
+https://doi.org/10.17632/gwbz3fsgp8.2
+
+=== Fases anteriores ===
+
+Fase 1 — Batimentos de Dados:
+https://github.com/theantimatter/FIAP-ON-AI/tree/main/Fase_01
+
+Fase 2 — Diagnóstico Assistido por IA:
+https://github.com/theantimatter/FIAP-ON-AI/tree/main/Fase_02
+
+Fase 3 — Monitoramento Contínuo:
+https://github.com/theantimatter/FIAP-ON-AI/tree/main/Fase_03

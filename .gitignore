@@ -11,3 +11,6 @@ Fase_01/imagens_ecg/
 
 # Gravacao da demo da Fase 2 (vai para o YouTube, nao para o repo)
 Fase_02/video/
+
+# Imagens da base e dados pre-processados da Fase 4 (o notebook da Parte 1 baixa e gera de novo)
+Fase_04/dados/
